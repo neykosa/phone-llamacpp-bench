@@ -1,0 +1,5 @@
+phone,ram_gb,chip,android,model_file,quant,llama_cpp,threads,kv_cache,flash_attn,repack,context_depth,test,tok_s,sd,network,layer,run_file,submitted_by
+Galaxy A05s SM-A057G,4,Snapdragon 680,15,qwen3-0.6b-v18-Q6_K.gguf,Q6_K,620d222,4,f16,0,0,0,pp128,25.45,1.35,not controlled (not airplane mode),FTL,ftl_raw_a05s_v18q6_fa_kv_20261026.json,Team Neykosa
+Galaxy A05s SM-A057G,4,Snapdragon 680,15,qwen3-0.6b-v18-Q6_K.gguf,Q6_K,620d222,4,f16,0,0,0,tg64,14.82,0.16,not controlled (not airplane mode),FTL,ftl_raw_a05s_v18q6_fa_kv_20261026.json,Team Neykosa
+Galaxy A05s SM-A057G,4,Snapdragon 680,15,qwen3-0.6b-v18-Q6_K.gguf,Q6_K,620d222,4,f16,0,0,768,pp128,20.33,0.07,not controlled (not airplane mode),FTL,ftl_raw_a05s_v18q6_fa_kv_20261026.json,Team Neykosa
+Galaxy A05s SM-A057G,4,Snapdragon 680,15,qwen3-0.6b-v18-Q6_K.gguf,Q6_K,620d222,4,f16,0,0,768,tg64,11.02,0.01,not controlled (not airplane mode),FTL,ftl_raw_a05s_v18q6_fa_kv_20261026.json,Team Neykosa
