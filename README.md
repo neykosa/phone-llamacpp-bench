@@ -1,6 +1,6 @@
 # Neykosa phone benchmark: Qwen3 0.6B on a 4 GB Galaxy A05s, 14.8 tok/s at depth 0 and 11.0 tok/s at depth 768
 
-This repository is a mirror of the Hugging Face dataset [neykosa/phone-llamacpp-bench](https://huggingface.co/datasets/neykosa/phone-llamacpp-bench), which stays the home for submissions. The files here are the same: the data file, the script and the checklist.
+This repository is a mirror of the Hugging Face dataset [neykosa/phone-llamacpp-bench](https://huggingface.co/datasets/neykosa/phone-llamacpp-bench), which stays the home for submissions. The files here are the same: the data file, the script, the checklist and the evaluation-set guide.
 
 **Layer FTL:** measured on a real phone in Firebase Test Lab. These are llama-bench writing speeds for Neykosa's private app-tuned Qwen3 0.6B model, quantised to Q6_K, using the shipped setting.
 
@@ -30,7 +30,7 @@ Network not controlled (not airplane mode). Peak PSS 744 MB for that run. The be
 - **Network not controlled.** Do not read these rows as an airplane-mode result.
 - **Context costs speed.** Writing falls from 14.82 tok/s at d0 to 11.02 tok/s at d768, so a d0 number alone flatters an app that carries chat history.
 - **The noisiest row.** pp128 at d0 has the widest spread, sd 1.35.
-- **Not in this dataset.** Answer quality and whole-app response times. Energy use was not measured.
+- **Not in this dataset.** Answer quality and whole-app response times. Energy use was not measured. Answer quality needs its own test: [how to build an evaluation set from real app traffic](./EVAL_SET_FROM_APP_TRAFFIC.md).
 
 The whole-app run, with its own conditions and limits, is on our [benchmarks page](https://neykosa.com/benchmarks/?utm_source=github&utm_medium=repo&utm_campaign=phone_bench). A plain-language reading is in [Can a small language model run on a budget Android phone with 4 GB RAM?](https://neykosa.com/learn/small-model-4gb-android/?utm_source=github&utm_medium=repo&utm_campaign=phone_bench)
 
