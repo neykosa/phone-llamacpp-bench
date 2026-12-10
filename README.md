@@ -1,10 +1,8 @@
 # Neykosa phone benchmark: Qwen3 0.6B on a 4 GB Galaxy A05s, 14.8 tok/s at depth 0 and 11.0 tok/s at depth 768
 
-This repository is a mirror of the Hugging Face dataset [neykosa/phone-llamacpp-bench](https://huggingface.co/datasets/neykosa/phone-llamacpp-bench), which stays the home for submissions. The files here are the same: the data file, the script, the checklist and the evaluation-set guide.
+llama-bench speed rows for Neykosa's private app-tuned Qwen3 0.6B model, quantised to Q6_K and run at the shipped setting, measured on a real 4 GB phone in Firebase Test Lab. **Layer FTL.** Writing falls from 14.82 tok/s at d0 to 11.02 tok/s at d768, so this page publishes both depths. It also has a recipe and a script for adding your own phone's row.
 
-**Layer FTL:** measured on a real phone in Firebase Test Lab. These are llama-bench writing speeds for Neykosa's private app-tuned Qwen3 0.6B model, quantised to Q6_K, using the shipped setting.
-
-Context depth matters when comparing phone benchmarks. This benchmark publishes the shipped-setting rows, a recipe for contributing measurements from your own phone, a script that prints your result ready to paste, and our own row written out as a sample submission. Contributions use a public comparison model and remain separate from our private-model results.
+This repository is a mirror of the Hugging Face dataset [neykosa/phone-llamacpp-bench](https://huggingface.co/datasets/neykosa/phone-llamacpp-bench), which stays the home for submissions. The files here are the same: the data file, the script, the checklist and the evaluation-set guide. Contributions use a public comparison model and remain separate from our private-model results.
 
 ## Measured rows — FTL
 
@@ -19,22 +17,30 @@ The shipped setting: f16 KV, flash-attn 0, repack 0. Values are the mean and sta
 | pp128 — prompt reading | d768 | 20.33 | 0.07 |
 | tg64 — writing | d768 | 11.02 | 0.01 |
 
-Network not controlled (not airplane mode). Peak PSS 744 MB for that run. The bench harness does not set or record the network state.
+Network not controlled (not airplane mode): the bench harness does not set or record the network state. Peak PSS 744 MB for that run.
 
 **Bench run conditions — FTL:** Galaxy A05s SM-A057G, Snapdragon 680 'bengal', 4 GB, Android 15; llama.cpp 620d222 (armv8a); qwen3-0.6b-v18-Q6_K.gguf 489 MB; 4 threads; f16 KV, flash-attn 0, repack 0; llama-bench -r 3 (mean of 3); thermal_status 0, battery 31 °C at start.
+
+## Can a 4 GB phone run the assistant in a field app with no signal?
+
+The model part of the answer is in these rows. On a 4 GB Galaxy A05s with a Snapdragon 680, llama-bench measured this model writing at 14.82 tok/s at d0 and 11.02 tok/s at d768, with peak PSS 744 MB for that run; the network was not controlled (not set or recorded). Layer FTL. These rows do not show offline use.
+
+That gap matters for teams whose officers work in villages with no signal, such as loan collection apps. Whether a whole app keeps working when the signal drops is a separate test with its own conditions, and the saved record still has to be correct. We have no build for a collection app. To scope that test on your own phones, use our [offline AI feasibility worksheet for field apps](https://neykosa.com/feasibility/?utm_source=github&utm_medium=repo&utm_campaign=phone_bench): six questions, each beside evidence from our first build.
 
 ## Where this benchmark falls short
 
 - **One phone model.** These rows say nothing about another phone.
 - **You cannot rerun our model.** The measured weights are private. The recipe below uses the public checkpoint, so your numbers describe a different model.
 - **Network not controlled.** Do not read these rows as an airplane-mode result.
-- **Context costs speed.** Writing falls from 14.82 tok/s at d0 to 11.02 tok/s at d768, so a d0 number alone flatters an app that carries chat history.
+- **Context costs speed.** See the d0 and d768 rows above: a d0 number alone flatters an app that carries chat history.
 - **The noisiest row.** pp128 at d0 has the widest spread, sd 1.35.
 - **Not in this dataset.** Answer quality and whole-app response times. Energy use was not measured. Answer quality needs its own test: [how to build an evaluation set from real app traffic](./EVAL_SET_FROM_APP_TRAFFIC.md).
 
-The whole-app run, with its own conditions and limits, is on our [benchmarks page](https://neykosa.com/benchmarks/?utm_source=github&utm_medium=repo&utm_campaign=phone_bench). A plain-language reading is in [Can a small language model run on a budget Android phone with 4 GB RAM?](https://neykosa.com/learn/small-model-4gb-android/?utm_source=github&utm_medium=repo&utm_campaign=phone_bench)
+## Further reading
 
-A walk-through of these speed rows beside the separate whole-app run, each with its own conditions, is on DEV: [LLM on a 4 GB budget Android phone (Galaxy A05s): Neykosa measured speed and whole-app latency](https://dev.to/neykosa/llm-on-a-4-gb-budget-android-phone-galaxy-a05s-neykosa-measured-speed-and-whole-app-latency-26p1).
+- [Benchmarks page](https://neykosa.com/benchmarks/?utm_source=github&utm_medium=repo&utm_campaign=phone_bench): the whole-app run, with its own conditions and limits.
+- [Can a small language model run on a budget Android phone with 4 GB RAM?](https://neykosa.com/learn/small-model-4gb-android/?utm_source=github&utm_medium=repo&utm_campaign=phone_bench): a plain-language reading.
+- [LLM on a 4 GB budget Android phone (Galaxy A05s): Neykosa measured speed and whole-app latency](https://dev.to/neykosa/llm-on-a-4-gb-budget-android-phone-galaxy-a05s-neykosa-measured-speed-and-whole-app-latency-26p1) on DEV: these speed rows beside the separate whole-app run, each with its own conditions.
 
 ## Data file
 
@@ -115,7 +121,7 @@ How to read each line:
 - **What went wrong.** A crash, an out-of-memory stop or a slowdown partway is a result. Write it here.
 - **Model repository and revision.** Yours names `unsloth/Qwen3-0.6B-GGUF` and the commit you downloaded. That is a different model from ours, so your row is labelled separately.
 - **CPU line.** Our summary file did not keep llama-bench's CPU string, so it reads `not recorded`. Leave any line you lack the same way.
-- **Depth.** Keep both depths: on our phone, writing falls from 14.82 tok/s at d0 to 11.02 tok/s at d768.
+- **Depth.** Keep both depths: context costs speed, as the rows above show.
 - **Standard deviation.** The spread over three repetitions. Our widest is pp128 at d0, sd 1.35. If yours is much wider, say what else was running.
 
 ## Licences and notices
