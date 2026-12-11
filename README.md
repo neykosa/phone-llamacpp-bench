@@ -2,7 +2,7 @@
 
 llama-bench speed rows for Neykosa's private app-tuned Qwen3 0.6B model, quantised to Q6_K and run at the shipped setting, measured on a real 4 GB phone in Firebase Test Lab. **Layer FTL.** Writing falls from 14.82 tok/s at d0 to 11.02 tok/s at d768, so this page publishes both depths. It also has a recipe and a script for adding your own phone's row.
 
-This repository is a mirror of the Hugging Face dataset [neykosa/phone-llamacpp-bench](https://huggingface.co/datasets/neykosa/phone-llamacpp-bench), which stays the home for submissions. The files here are the same: the data file, the script, the checklist and the evaluation-set guide. Contributions use a public comparison model and remain separate from our private-model results.
+This repository is a mirror of the Hugging Face dataset [neykosa/phone-llamacpp-bench](https://huggingface.co/datasets/neykosa/phone-llamacpp-bench), which stays the home for submissions. The files here are the same: the data file, the script, the checklist, the evaluation-set guide and the RAM guide. Contributions use a public comparison model and remain separate from our private-model results.
 
 ## Measured rows — FTL
 
@@ -17,7 +17,7 @@ The shipped setting: f16 KV, flash-attn 0, repack 0. Values are the mean and sta
 | pp128 — prompt reading | d768 | 20.33 | 0.07 |
 | tg64 — writing | d768 | 11.02 | 0.01 |
 
-Network not controlled (not airplane mode): the bench harness does not set or record the network state. Peak PSS 744 MB for that run.
+Network not controlled (not airplane mode): the bench harness does not set or record the network state. Peak PSS 744 MB for that run. That peak covers the whole llama-bench run, which also tried settings we do not ship. For what it means beside a model file and a whole-app run, see [how much RAM an offline LLM needs on a low-end Android phone](./LLM_RAM_LOW_END_ANDROID.md).
 
 **Bench run conditions — FTL:** Galaxy A05s SM-A057G, Snapdragon 680 'bengal', 4 GB, Android 15; llama.cpp 620d222 (armv8a); qwen3-0.6b-v18-Q6_K.gguf 489 MB; 4 threads; f16 KV, flash-attn 0, repack 0; llama-bench -r 3 (mean of 3); thermal_status 0, battery 31 °C at start.
 
