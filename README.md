@@ -2,7 +2,7 @@
 
 llama-bench speed rows for Neykosa's private app-tuned Qwen3 0.6B model, quantised to Q6_K and run at the shipped setting, measured on a real 4 GB phone in Firebase Test Lab. **Layer FTL.** Writing falls from 14.82 tok/s at d0 to 11.02 tok/s at d768, so this page publishes both depths. It also has a recipe and a script for adding your own phone's row.
 
-This repository is a mirror of the Hugging Face dataset [neykosa/phone-llamacpp-bench](https://huggingface.co/datasets/neykosa/phone-llamacpp-bench), which stays the home for submissions. The files here are the same: the data file, the script, the checklist, the evaluation-set guide and the RAM guide. Contributions use a public comparison model and remain separate from our private-model results.
+This repository is a mirror of the Hugging Face dataset [neykosa/phone-llamacpp-bench](https://huggingface.co/datasets/neykosa/phone-llamacpp-bench), which stays the home for submissions. The files here are the same: the data file, the script, the checklist, the evaluation-set guide, the RAM guide and the weak-phone guide. Contributions use a public comparison model and remain separate from our private-model results.
 
 ## Measured rows — FTL
 
@@ -35,6 +35,7 @@ That gap matters for teams whose officers work in villages with no signal, such 
 - **Context costs speed.** See the d0 and d768 rows above: a d0 number alone flatters an app that carries chat history.
 - **The noisiest row.** pp128 at d0 has the widest spread, sd 1.35.
 - **Not in this dataset.** Answer quality and whole-app response times. Energy use was not measured. Answer quality needs its own test: [how to build an evaluation set from real app traffic](./EVAL_SET_FROM_APP_TRAFFIC.md).
+- **Phones that cannot run it.** This dataset has no row from a phone that failed. For planning that case, see [what happens on phones too weak to run the model](./WEAK_PHONES_ON_DEVICE_AI.md).
 
 ## Further reading
 
