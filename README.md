@@ -127,7 +127,8 @@ How to read each line:
 
 ## Licences and notices
 
-- This repository and the dataset: CC BY 4.0 (see [LICENSE](./LICENSE)).
+- Code (`bench_row.py`): MIT (see [LICENSE-CODE](./LICENSE-CODE)).
+- Data files, guides, checklist and this README: CC BY 4.0 (see [LICENSE](./LICENSE)).
 - Qwen3: Apache-2.0, by the Qwen team. The GGUF file above is published by Unsloth under the same licence.
 - llama.cpp, including llama-bench and llama-quantize: MIT.
 
