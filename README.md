@@ -75,7 +75,7 @@ adb shell 'cd /data/local/tmp && chmod +x llama-bench && PP=pp128 TG=tg64 && ./l
 
 `PP` and `TG` hold the two test names; `${PP#pp}` and `${TG#tg}` give the `-p` and `-n` lengths. Keep `--repack 0` to match the shipped setting. The requested tests are pp128 and tg64 at depths 0 and 768.
 
-We ran this file and these flags on an x86 build at `620d222`: it loaded and wrote all 4 rows. We did not run the `adb` steps or time a phone with this public file for this card, so tell us where the recipe breaks.
+We did not run the `adb` steps or time a phone with this public file for this card, so tell us where the recipe breaks.
 
 ## Submit your phone's result
 
@@ -129,7 +129,7 @@ How to read each line:
 
 - Code (`bench_row.py`): MIT (see [LICENSE-CODE](./LICENSE-CODE)).
 - Data files, guides, checklist and this README: CC BY 4.0 (see [LICENSE](./LICENSE)).
-- Qwen3: Apache-2.0, by the Qwen team. The GGUF file above is published by Unsloth under the same licence.
+- Qwen3: Apache-2.0, by the Qwen team.
 - llama.cpp, including llama-bench and llama-quantize: MIT.
 
 Team Neykosa · [neykosa.com](https://neykosa.com/?utm_source=github&utm_medium=repo&utm_campaign=phone_bench)
