@@ -129,7 +129,7 @@ How to read each line:
 
 - Code (`bench_row.py`): MIT (see [LICENSE-CODE](./LICENSE-CODE)).
 - Data files, guides, checklist and this README: CC BY 4.0 (see [LICENSE](./LICENSE)).
-- Qwen3: Apache-2.0, by the Qwen team.
+- Qwen3-0.6B base model: Apache-2.0, by the Qwen team.
 - llama.cpp, including llama-bench and llama-quantize: MIT.
 
 Team Neykosa · [neykosa.com](https://neykosa.com/?utm_source=github&utm_medium=repo&utm_campaign=phone_bench)
