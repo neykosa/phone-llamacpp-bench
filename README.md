@@ -57,7 +57,7 @@ You need:
 
 - A computer with `adb` (Android platform tools) and a USB cable.
 - An Android phone with an arm64 processor and USB debugging switched on in Developer options.
-- `llama-bench` built for Android arm64 from llama.cpp commit `620d222`. llama.cpp's own guide covers the build: [Cross-compile CLI using Android NDK](https://github.com/ggml-org/llama.cpp/blob/620d222/docs/android.md#cross-compile-cli-using-android-ndk). We have not walked an outside build through those steps, so a note on where yours failed helps the next person.
+- `llama-bench` built for Android arm64 from llama.cpp commit `620d222`. llama.cpp's own guide covers the build: [Cross-compile CLI using Android NDK](https://github.com/ggml-org/llama.cpp/blob/620d222/docs/android.md#cross-compile-cli-using-android-ndk). Add `-DBUILD_SHARED_LIBS=OFF` to the guide's first `cmake` command. Without it, `llama-bench` is split into several `.so` library files that the push command below does not send, and it will not start on the phone. If your build fails, a note on where helps the next person.
 - Free phone storage for the model file, and Python on your computer for `bench_row.py`.
 
 This recipe times the model from the phone's shell over `adb`. It does not show how to embed llama.cpp inside an app.
@@ -66,7 +66,7 @@ This recipe times the model from the phone's shell over `adb`. It does not show 
 
 The measured tuned weights are private, so use a public file for your contribution: [`Qwen3-0.6B-Q6_K.gguf`](https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/blob/main/Qwen3-0.6B-Q6_K.gguf), a community quantisation of `Qwen/Qwen3-0.6B`. Matching the benchmark settings does not reproduce our private model. Nothing needs converting.
 
-Build `llama-bench` for Android arm64 from llama.cpp commit `620d222`, then, from your computer:
+Build `llama-bench` for Android arm64 from llama.cpp commit `620d222` with `-DBUILD_SHARED_LIBS=OFF`. Copy `build-android/bin/llama-bench` into the folder that holds the model file. Then, from that folder on your computer:
 
 ```sh
 adb push llama-bench Qwen3-0.6B-Q6_K.gguf /data/local/tmp/
