@@ -1,8 +1,8 @@
 # How much RAM does an offline LLM need on a low-end Android phone?
 
-Neykosa measured 673 MB of model memory for a 0.6B model on a Galaxy A05s with 4 GB of RAM. The model file is 489 MB. If you had budgeted from the download size, your plan would have been too small.
+Neykosa measured 673 MB of model memory in a test build, for a 0.6B model on a Galaxy A05s with 4 GB of RAM. The model file is 489 MB. If you had budgeted from the download size, your plan would have been too small.
 
-**Short answer:** for our 0.6B model at 6-bit Q6_K, 673 MB, in one whole-app run on one 4 GB phone (layer FTL, Firebase Test Lab). Your own app and Android need room on top of that. We have not measured a minimum phone RAM, so treat this as one data point and measure your own app on the cheapest phone your users carry.
+**Short answer:** for our 0.6B model at 6-bit Q6_K, 673 MB, in one whole-app run of a test build on one 4 GB phone (layer FTL, Firebase Test Lab). Your own app and Android need room on top of that. We have not measured a minimum phone RAM, so treat this as one data point and measure your own app on the cheapest phone your users carry.
 
 ## Three figures, and what each one is for
 
@@ -47,7 +47,7 @@ The KV cache is there because it grows with the context length you allocate. A s
 
 They come from one phone model. They do not show free RAM during the run, what your app will use, or whether the answers are right. Energy use was not measured. For speed on the same phone model, see the [benchmark rows](https://github.com/neykosa/phone-llamacpp-bench).
 
-The whole-app run is written up in [Can a small language model run on a budget Android phone with 4 GB RAM?](https://neykosa.com/learn/small-model-4gb-android/?utm_source=github&utm_medium=repo&utm_campaign=llm_ram)
+The whole-app run of that test build is written up in [Can a small language model run on a budget Android phone with 4 GB RAM?](https://neykosa.com/learn/small-model-4gb-android/?utm_source=github&utm_medium=repo&utm_campaign=llm_ram)
 
 ## If the model does not fit
 
