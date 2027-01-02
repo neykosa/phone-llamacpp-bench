@@ -39,6 +39,7 @@ That gap matters for teams whose officers work in villages with no signal, such 
 
 ## Further reading
 
+- [Seven questions to ask an on-device LLM vendor about low-end Android phones](./SEVEN_QUESTIONS_ON_DEVICE_LLM.md): what to ask for, with our own answers and where our test falls short.
 - [Benchmarks page](https://neykosa.com/benchmarks/?utm_source=github&utm_medium=repo&utm_campaign=phone_bench): the whole-app run of a test build, with its own conditions and limits.
 - [Can a small language model run on a budget Android phone with 4 GB RAM?](https://neykosa.com/learn/small-model-4gb-android/?utm_source=github&utm_medium=repo&utm_campaign=phone_bench): a plain-language reading.
 - [LLM on a 4 GB budget Android phone (Galaxy A05s): Neykosa measured speed and whole-app latency](https://dev.to/neykosa/llm-on-a-4-gb-budget-android-phone-galaxy-a05s-neykosa-measured-speed-and-whole-app-latency-26p1) on DEV: these speed rows beside the separate whole-app run of a test build, each with its own conditions.
